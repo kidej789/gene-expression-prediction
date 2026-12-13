@@ -26,7 +26,7 @@
 | `data/train.csv` | 학습 데이터 31,920행, 12열 (정답 `expression` 포함) |
 | `data/test.csv` | 테스트 데이터 13,680행, 12열 (정답 없음, 첫 열이 index) |
 | `data/sample_submission.csv` | 제출 양식. `index`, `expression` 두 열이고 `expression`은 0으로 채워져 있음 |
-| `data/solution/solution.csv` | 테스트 데이터의 정답. 노트북 마지막 셀에서 RMSE를 계산할 때 사용 |
+| `data/solution/solution.csv` | 테스트 데이터의 정답. 노트북 점수 확인 셀에서 RMSE를 계산할 때 사용 |
 | `raw_data/GSE214965_*.txt.gz` | GEO 원본 파일 3개 (샘플 정보, 원시 read count, 정규화 발현량) |
 
 노트북은 `data/train.csv`, `data/test.csv`, `data/sample_submission.csv`, `data/solution/solution.csv` 네 파일만 사용합니다. `raw_data`는 데이터를 다시 만들 때만 필요합니다.
@@ -58,7 +58,7 @@
 
 https://github.com/kidej789/gene-expression-prediction/blob/main/solution.ipynb
 
-노트북에는 실제로 실행한 결과가 저장되어 있어서 데이터 미리보기, 전처리 결과, 모델별 검증 RMSE, 마지막 셀의 테스트 RMSE(0.6705...)까지 확인할 수 있습니다. 노트북이 바로 안 보이거나 "Unable to render" 메시지가 나오면 새로고침하면 됩니다.
+노트북에는 실제로 실행한 결과가 저장되어 있어서 데이터 미리보기, 전처리 결과, 모델별 검증 RMSE, 점수 확인 셀의 테스트 RMSE(0.6705...)까지 확인할 수 있습니다. 노트북이 바로 안 보이거나 "Unable to render" 메시지가 나오면 새로고침하면 됩니다.
 
 ### 방법 2. Colab에서 직접 실행하기
 **1) 노트북 열기**
@@ -82,10 +82,10 @@ Colab 메뉴에서 **런타임 > 모두 실행**을 누릅니다. "이 노트북
 5. `pip install catboost`로 CatBoost를 설치하고, train의 20%를 검증용으로 떼어 평균값 예측, 대조군 baseline, Ridge, RandomForest, CatBoost를 비교합니다.
 6. 가장 좋았던 CatBoost를 전체 train으로 학습합니다. 100회마다 학습 RMSE가 출력됩니다.
 7. test를 예측하고, 예측값을 sample_submission의 `expression` 열에 넣어 `sample_submission.csv`로 저장합니다.
-8. 마지막 셀에서 `data/solution/solution.csv`의 정답과 비교해 테스트 RMSE를 출력하고, 샘플 품질별 오차도 확인합니다.
+8. 점수확인 셀에서 `data/solution/solution.csv`의 정답과 비교해 테스트 RMSE를 출력하고, 샘플 품질별 오차도 확인합니다.
 
 **4) 결과 확인**
-- 마지막 셀에 `TEST RMSE: 0.67...`(0.6706 전후)이 나오면 정상입니다. 라이브러리 버전에 따라 소수점 아래가 조금 다를 수 있습니다.
+- 점수확인 셀에 `TEST RMSE: 0.67...`(0.6706 전후)이 나오면 정상입니다. 라이브러리 버전에 따라 소수점 아래가 조금 다를 수 있습니다.
 - 예측값이 채워진 제출 파일은 Colab 왼쪽 파일 패널의 `gene-expression-prediction/sample_submission.csv`에 저장됩니다. 오른쪽 클릭 > 다운로드로 받을 수 있습니다.
 
 **참고: 다시 실행할 때**
